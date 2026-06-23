@@ -12,15 +12,15 @@ const statusStyles: Record<
 > = {
   accepted: {
     label: "Accepted",
-    className: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+    className: "bg-emerald-600/10 text-emerald-700 border-emerald-600/30",
   },
   "under-review": {
     label: "Under Review",
-    className: "bg-amber-500/15 text-amber-400 border-amber-500/30",
+    className: "bg-amber-600/10 text-amber-700 border-amber-600/30",
   },
   ongoing: {
     label: "Ongoing",
-    className: "bg-accent-cyan/15 text-accent-cyan border-accent-cyan/30",
+    className: "bg-accent-soft/10 text-accent-soft border-accent-soft/30",
   },
 };
 
@@ -51,7 +51,7 @@ function PaperCard({ paper }: { paper: Paper }) {
   return (
     <motion.article
       variants={fadeUp}
-      className="glow-border rounded-xl border border-card-border bg-card p-6 transition-colors hover:border-accent-violet/30"
+      className="card-raised rounded-2xl border border-card-border bg-card p-6 transition-colors hover:border-accent/40"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex flex-wrap gap-2">
@@ -66,7 +66,7 @@ function PaperCard({ paper }: { paper: Paper }) {
         </div>
       </div>
 
-      <h3 className="mt-4 text-lg font-semibold leading-snug md:text-xl">
+      <h3 className="mt-4 font-display text-xl leading-snug md:text-2xl">
         {paper.title}
       </h3>
 
@@ -77,7 +77,7 @@ function PaperCard({ paper }: { paper: Paper }) {
       <ul className="mt-4 space-y-2">
         {paper.contributions.map((c) => (
           <li key={c} className="flex gap-2 text-sm text-muted">
-            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent-violet" />
+            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
             {c}
           </li>
         ))}
@@ -91,7 +91,7 @@ function PaperCard({ paper }: { paper: Paper }) {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-xs text-accent-cyan hover:underline"
+              className="font-mono text-xs text-accent-soft hover:underline"
             >
               {link.label} →
             </a>
@@ -102,7 +102,7 @@ function PaperCard({ paper }: { paper: Paper }) {
       <button
         type="button"
         onClick={() => setExpanded(!expanded)}
-        className="mt-4 font-mono text-xs text-accent-violet hover:underline"
+        className="mt-4 font-mono text-xs text-accent hover:underline"
         aria-expanded={expanded}
       >
         {expanded ? "Hide abstract" : "Read abstract"}
@@ -131,13 +131,16 @@ export function Research() {
   return (
     <SectionWrapper id="research">
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-accent-cyan">
-          Publications
-        </p>
-        <h2 className="mt-2 text-3xl font-bold md:text-4xl">Research</h2>
+        <div className="flex items-center gap-3">
+          <span className="h-px w-8 accent-rule" />
+          <p className="font-mono text-xs uppercase tracking-widest text-accent">
+            Publications
+          </p>
+        </div>
+        <h2 className="mt-3 font-display text-4xl md:text-5xl">Research</h2>
         <p className="mt-3 max-w-2xl text-muted">
-          From interpretable ML for molecular science to benchmarking and
-          mechanistically dissecting LLM reasoning.
+          From interpretable ML for molecular science to benchmarking LLM
+          reasoning stability at scale.
         </p>
 
         <motion.div

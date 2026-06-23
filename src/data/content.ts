@@ -1,6 +1,6 @@
 export type VenueStatus = "accepted" | "under-review" | "ongoing";
 
-export type ProjectCategory = "Systems" | "ML" | "Games";
+export type ProjectCategory = "Systems" | "ML" | "Games" | "Web";
 
 export interface Paper {
   id: string;
@@ -25,6 +25,14 @@ export interface Project {
   year: string;
 }
 
+export interface CurrentWork {
+  id: string;
+  title: string;
+  tagline: string;
+  description: string;
+  highlights: string[];
+}
+
 export interface SiteContent {
   name: string;
   tagline: string;
@@ -35,27 +43,40 @@ export interface SiteContent {
   researchInterests: string[];
   currentRole: string;
   education: string;
+  currentWork: CurrentWork;
   papers: Paper[];
   projects: Project[];
 }
 
 export const site: SiteContent = {
   name: "Dhairya Kuchhal",
-  tagline: "Reasoning & Mechanistic Interpretability of LLMs",
+  tagline: "LLM Reasoning, Evaluation & AI for Science",
   email: "cs5240396@cse.iitd.ac.in",
   github: "https://github.com/Dhairyakuchhal",
   linkedin: "https://www.linkedin.com/in/dhairya-kuchhal",
-  bio: "B.Tech + M.Tech in Computer Science at IIT Delhi. I study how large language models reason — when they are stable, when they fail, and which internal circuits drive each behavior. My work spans distributional evaluation of reasoning (ReasonBENCH), causal interventions on model internals (MindGraph), and interpretable ML for scientific discovery (DISSOLVR).",
+  bio: "B.Tech + M.Tech in Computer Science at IIT Delhi. I work on how large language models reason — when outputs are stable, when they aren't, and how to measure that rigorously. My research spans distributional evaluation of reasoning (ReasonBENCH), interpretable ML for molecular science (DISSOLVR), and building hard benchmarks for AI coding agents (Repo Resurrection).",
   researchInterests: [
-    "Causal interventions in LLMs",
-    "Graph-based analysis of reasoning",
-    "Mechanistic interpretability",
+    "LLM reasoning & evaluation",
+    "AI coding agents & benchmarks",
+    "Interpretable ML",
     "AI for Science",
   ],
   currentRole:
-    "ML Research Intern at CLAN, Aarhus University (Prof. Akhil Arora) — designing causal interventions to identify circuits responsible for stable vs. unstable reasoning patterns.",
+    "ML Research Intern at CLAN, Aarhus University (Prof. Akhil Arora) — studying reasoning stability and graph-based analysis of model behavior.",
   education:
     "B.Tech + M.Tech (Integrated Dual Degree), Computer Science & Engineering, IIT Delhi · CGPA 8.407/10 · Dept. Rank 20",
+  currentWork: {
+    id: "repo-resurrection",
+    title: "Repo Resurrection",
+    tagline: "A new benchmark for AI coding agents — in progress",
+    description:
+      "Can an AI coding agent rebuild a real software project from its specification alone, without ever seeing the original code? I'm building a benchmark and evaluation harness to answer that rigorously and at scale. Full methodology and results are coming with the paper.",
+    highlights: [
+      "Measures genuine engineering ability, not memorisation of public code.",
+      "Behaviour-based scoring against held-out tests the agent never sees.",
+      "Reproducible, isolated evaluation across multiple agents and models.",
+    ],
+  },
   papers: [
     {
       id: "dissolvr",
@@ -78,12 +99,6 @@ export const site: SiteContent = {
       ],
       abstract:
         "We present DISSOLVR, an interpretable gradient-boosted framework for solubility prediction that couples solute and solvent representations through cross-attention over RDKit descriptors. The model achieves state-of-the-art accuracy near the aleatoric floor on three major benchmarks while remaining orders of magnitude smaller than deep alternatives. A six-stage LLM-augmented pipeline converts SHAP attributions into chemically grounded explanations, improving expert trust in model predictions.",
-      links: [
-        {
-          label: "Code",
-          href: "https://github.com/Dhairyakuchhal/fastsolv",
-        },
-      ],
     },
     {
       id: "sc3",
@@ -133,32 +148,32 @@ export const site: SiteContent = {
     {
       id: "mindgraph",
       title:
-        "MindGraph: Mechanistic Interpretation of LLM Reasoning Patterns using Graphs",
+        "MindGraph: Graph-Based Analysis of LLM Reasoning Patterns",
       authors: ["D Kuchhal", "V Ramani", "H Arora", "A Arora"],
       venue: "Ongoing",
       status: "ongoing",
       year: "2026",
       contributions: [
-        "Graph-based representation of reasoning trajectories across model layers and heads.",
-        "Causal interventions (activation patching, path ablation) to isolate circuits for stable vs. unstable reasoning.",
-        "Bridges distributional findings from ReasonBENCH with mechanistic hypotheses about internal computation.",
+        "Graph-based representation of reasoning trajectories across prompts and model families.",
+        "Comparing stable vs. unstable reasoning paths surfaced by ReasonBENCH.",
+        "Linking distributional evaluation findings to structural hypotheses about model behaviour.",
       ],
       abstract:
-        "MindGraph maps LLM reasoning into interpretable graph structures where nodes represent computational motifs (attention heads, MLP features, residual stream states) and edges capture information flow during multi-step reasoning. By combining graph analysis with causal interventions, we aim to identify the internal circuits that produce stable, reproducible reasoning versus fragile, high-variance execution paths.",
+        "MindGraph represents LLM reasoning as graphs where nodes capture intermediate reasoning states and edges capture transitions during multi-step problem solving. The goal is to connect distributional instability — measured at scale in ReasonBENCH — with recurring structural patterns in how models execute reasoning tasks.",
     },
   ],
   projects: [
     {
-      id: "orderbook",
-      title: "C++ Order Book Simulator",
-      category: "Systems",
+      id: "repo-resurrection",
+      title: "Repo Resurrection — Agent Benchmark",
+      category: "ML",
       description:
-        "High-performance NSE market data replay engine reconstructing real-time order book state from UDP packet captures.",
+        "A benchmark for evaluating whether AI coding agents can rebuild real software from its spec alone. Work in progress — details under wraps pre-publication.",
       highlights: [
-        "70% latency reduction vs. vector-based implementation via hash-indexed price levels.",
-        "NSE MTBT protocol parsing with mmap I/O and cache-friendly hot paths.",
+        "Behaviour-based scoring in an isolated, reproducible harness.",
+        "Designed to separate real engineering ability from code memorisation.",
       ],
-      tech: ["C++", "NSE MTBT", "mmap", "UDP"],
+      tech: ["Python", "Docker", "LLM Agents"],
       year: "2026",
     },
     {
@@ -175,6 +190,19 @@ export const site: SiteContent = {
       year: "2026",
     },
     {
+      id: "jira",
+      title: "Jira-like Task Management System",
+      category: "Web",
+      description:
+        "Full-stack task platform with projects, tasks, comments, RBAC, and a full audit log of user actions.",
+      highlights: [
+        "RESTful APIs over a normalised Postgres schema with multi-statement transactions.",
+        "Auth, membership, and archival workflows with consistency guarantees.",
+      ],
+      tech: ["React", "Express", "PostgreSQL", "Prisma"],
+      year: "2026",
+    },
+    {
       id: "ocaml-lang",
       title: "Functional Language & Abstract Machines",
       category: "Systems",
@@ -188,17 +216,16 @@ export const site: SiteContent = {
       year: "2026",
     },
     {
-      id: "fastsolv",
-      title: "fastsolv — Solubility Prediction Package",
-      category: "ML",
+      id: "scrabble",
+      title: "Scrabble Game Engine",
+      category: "Games",
       description:
-        "Python package and web interface for fast, interpretable solubility prediction — companion to DISSOLVR.",
+        "Agent with fast legal move generation and depth-limited search balancing immediate score against rack value.",
       highlights: [
-        "End-to-end pipeline from SMILES input to SHAP-grounded explanations.",
-        "Optimized inference for batch screening workflows.",
+        "95%+ speedup over brute-force via GADDAG trie indexing.",
+        "Rack-evaluation heuristics for long-term tile value.",
       ],
-      tech: ["Python", "scikit-learn", "RDKit", "SHAP"],
-      github: "https://github.com/Dhairyakuchhal/fastsolv",
+      tech: ["C++", "GADDAG", "Search"],
       year: "2025",
     },
     {
@@ -227,12 +254,51 @@ export const site: SiteContent = {
       tech: ["C++", "Genetic Algorithms", "Bitboards"],
       year: "2025",
     },
+    {
+      id: "reason-trace",
+      title: "ReasonTrace",
+      category: "ML",
+      description:
+        "Interactive visualizer that renders LLM chain-of-thought reasoning as navigable directed graphs with branching, backtracking, and dead-end detection.",
+      highlights: [
+        "Parses CoT outputs from multiple models into a unified graph IR with step-level semantic similarity edges.",
+        "Side-by-side model comparison mode revealing structural divergence points in reasoning chains.",
+      ],
+      tech: ["Python", "React", "D3.js", "PyTorch"],
+      year: "2026",
+    },
+    {
+      id: "contami-probe",
+      title: "ContamiProbe",
+      category: "ML",
+      description:
+        "Toolkit that detects benchmark contamination in LLMs by probing memorization signals — completion likelihood spikes, verbatim continuation rates, and ordering biases.",
+      highlights: [
+        "Four detection methods: canary insertion, perturbation sensitivity, n-gram completion, membership inference.",
+        "Per-question contamination risk scores with confidence intervals for any HuggingFace benchmark.",
+      ],
+      tech: ["Python", "PyTorch", "HuggingFace Transformers", "NumPy"],
+      year: "2026",
+    },
+    {
+      id: "sae-playground",
+      title: "SAE Playground",
+      category: "ML",
+      description:
+        "Lightweight web app for exploring and steering sparse autoencoder features in small language models, showing how activating or suppressing features changes generation in real time.",
+      highlights: [
+        "Real-time feature activation heatmap over generated tokens with top-k feature attribution per position.",
+        "Steering slider UI: blend feature directions and observe output distribution shifts live.",
+      ],
+      tech: ["Python", "React", "PyTorch", "WebSocket"],
+      year: "2026",
+    },
   ],
 };
 
 export const navLinks = [
+  { label: "Current", href: "#current" },
   { label: "Research", href: "#research" },
-  { label: "Interactive", href: "#interactive" },
   { label: "Projects", href: "#projects" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },

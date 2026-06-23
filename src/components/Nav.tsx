@@ -16,7 +16,7 @@ export function Nav() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-12">
         <a
           href="#"
-          className="font-mono text-sm font-medium tracking-tight text-foreground hover:text-accent-cyan transition-colors"
+          className="font-mono text-sm font-medium tracking-tight text-foreground hover:text-accent transition-colors"
         >
           dk
         </a>
@@ -25,7 +25,7 @@ export function Nav() {
             <a
               key={link.href}
               href={link.href}
-              className="font-mono text-xs uppercase tracking-wider text-muted hover:text-accent-violet transition-colors"
+              className="font-mono text-xs uppercase tracking-wider text-muted hover:text-accent transition-colors"
             >
               {link.label}
             </a>
@@ -33,7 +33,7 @@ export function Nav() {
         </div>
         <a
           href={`mailto:${site.email}`}
-          className="font-mono text-xs text-accent-cyan hover:underline"
+          className="font-mono text-xs text-accent-soft hover:underline"
         >
           contact
         </a>

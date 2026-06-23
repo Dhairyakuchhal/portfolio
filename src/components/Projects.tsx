@@ -10,6 +10,7 @@ const categories: (ProjectCategory | "All")[] = [
   "All",
   "Systems",
   "ML",
+  "Web",
   "Games",
 ];
 
@@ -24,13 +25,16 @@ export function Projects() {
   return (
     <SectionWrapper id="projects">
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono text-xs uppercase tracking-widest text-accent-cyan">
-          Engineering
-        </p>
-        <h2 className="mt-2 text-3xl font-bold md:text-4xl">Projects</h2>
+        <div className="flex items-center gap-3">
+          <span className="h-px w-8 accent-rule" />
+          <p className="font-mono text-xs uppercase tracking-widest text-accent">
+            Engineering
+          </p>
+        </div>
+        <h2 className="mt-3 font-display text-4xl md:text-5xl">Projects</h2>
         <p className="mt-3 max-w-2xl text-muted">
-          Systems and algorithms work that complements the research — low-level
-          performance, precise semantics, and search at scale.
+          Systems, benchmarks, and algorithms — from sandboxed agent evals to
+          low-latency C++ engines.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-2">
@@ -41,8 +45,8 @@ export function Projects() {
               onClick={() => setFilter(cat)}
               className={`rounded-full border px-4 py-1.5 font-mono text-xs transition-colors ${
                 filter === cat
-                  ? "border-accent-violet bg-accent-violet/15 text-accent-violet"
-                  : "border-card-border text-muted hover:border-accent-cyan hover:text-accent-cyan"
+                  ? "border-accent bg-accent text-background"
+                  : "border-card-border bg-card text-muted hover:border-accent hover:text-accent"
               }`}
             >
               {cat}
@@ -61,10 +65,12 @@ export function Projects() {
             <motion.article
               key={project.id}
               variants={fadeUp}
-              className="flex flex-col rounded-xl border border-card-border bg-card p-5 transition-colors hover:border-accent-cyan/30"
+              className="card-raised flex flex-col rounded-2xl border border-card-border bg-card p-5 transition-colors hover:border-accent/40"
             >
               <div className="flex items-start justify-between gap-2">
-                <h3 className="font-semibold leading-snug">{project.title}</h3>
+                <h3 className="font-display text-lg leading-snug">
+                  {project.title}
+                </h3>
                 <span className="shrink-0 font-mono text-xs text-muted">
                   {project.year}
                 </span>
@@ -90,7 +96,7 @@ export function Projects() {
                 {project.tech.map((t) => (
                   <span
                     key={t}
-                    className="rounded bg-background px-2 py-0.5 font-mono text-xs text-accent-cyan"
+                    className="rounded bg-background px-2 py-0.5 font-mono text-xs text-accent-soft"
                   >
                     {t}
                   </span>
@@ -102,7 +108,7 @@ export function Projects() {
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 font-mono text-xs text-accent-violet hover:underline"
+                  className="mt-4 font-mono text-xs text-accent hover:underline"
                 >
                   View on GitHub →
                 </a>
