@@ -1,72 +1,261 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f1e7;
-  --background-alt: #efe8d9;
-  --foreground: #211d18;
-  --muted: #6f665a;
-  --card: #fffdf8;
-  --card-border: #e2d8c5;
-  --accent: #bc4b2b;
-  --accent-soft: #1f6b63;
-  --accent-wash: rgba(188, 75, 43, 0.08);
+  --background: #ffffff;
+  --foreground: #222222;
+  --muted: #555555;
+  --link: #1a56db;
+  --link-hover: #0f3d99;
+  --border: #dddddd;
+  --section-bg: #fafafa;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-background-alt: var(--background-alt);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-card: var(--card);
-  --color-card-border: var(--card-border);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-inter);
-  --font-serif: var(--font-newsreader);
-  --font-mono: var(--font-ibm-plex-mono);
+  --font-serif: var(--font-lora);
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
 ::selection {
-  background: rgba(188, 75, 43, 0.18);
+  background: rgba(26, 86, 219, 0.15);
+}
+
+.academic-page {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.academic-name {
+  font-family: var(--font-lora), Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--foreground);
+  letter-spacing: -0.02em;
+}
+
+.bio-paragraph {
+  margin-top: 1.5rem;
+  text-align: justify;
   color: var(--foreground);
 }
 
-.font-display {
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+.academic-section {
+  margin-top: 2.5rem;
 }
 
-.accent-rule {
-  background: linear-gradient(90deg, var(--accent), transparent);
+.academic-section h2 {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
 }
 
-.card-raised {
-  box-shadow:
-    0 1px 0 0 rgba(255, 255, 255, 0.6) inset,
-    0 1px 2px rgba(33, 29, 24, 0.04),
-    0 12px 30px -18px rgba(33, 29, 24, 0.25);
+.news-table {
+  width: 100%;
+  border-collapse: collapse;
 }
 
-.paper-grid {
-  background-image:
-    radial-gradient(circle at 1px 1px, rgba(33, 29, 24, 0.06) 1px, transparent 0);
-  background-size: 22px 22px;
+.news-table td {
+  vertical-align: top;
+  padding: 0.35rem 0;
+}
+
+.news-date {
+  white-space: nowrap;
+  padding-right: 1rem;
+  color: var(--muted);
+  width: 5.5rem;
+}
+
+.publication-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.publication-item {
+  margin-bottom: 1.25rem;
+}
+
+.publication-title {
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+.publication-authors {
+  color: var(--muted);
+  margin-bottom: 0.1rem;
+}
+
+.publication-venue {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.experience-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.experience-table td {
+  vertical-align: top;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.experience-meta {
+  width: 38%;
+  padding-right: 1.5rem;
+  line-height: 1.45;
+}
+
+.project-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.project-item {
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.academic-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.site-header-top {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.profile-photo {
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.page-nav {
+  display: flex;
+  gap: 1rem;
+  margin: 1.25rem 0 1.5rem;
+  font-size: 0.95rem;
+}
+
+.page-nav a {
+  color: var(--link);
+}
+
+.page-nav a.page-nav-active {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.section-link {
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.paper-detail {
+  scroll-margin-top: 1.5rem;
+}
+
+.paper-detail-title {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+}
+
+.paper-subheading {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.paper-abstract,
+.paper-paragraph {
+  text-align: justify;
+  margin-bottom: 0.75rem;
+  line-height: 1.55;
+}
+
+.paper-links {
+  margin: 0.75rem 0;
+  font-size: 0.95rem;
+}
+
+.paper-findings {
+  margin: 0.5rem 0 0 1.25rem;
+  padding: 0;
+}
+
+.paper-findings li {
+  margin-bottom: 0.35rem;
+}
+
+.project-item-detailed {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-highlights {
+  margin: 0.5rem 0 0 1.25rem;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.text-sm {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .site-header-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+.text-muted {
+  color: var(--muted);
 }

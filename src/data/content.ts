@@ -25,25 +25,36 @@ export interface Project {
   year: string;
 }
 
-export interface CurrentWork {
+export interface NewsItem {
+  date: string;
+  text: string;
+  link?: { label: string; href: string };
+}
+
+export interface Experience {
   id: string;
-  title: string;
-  tagline: string;
+  role: string;
+  period: string;
+  organization: string;
+  location: string;
   description: string;
-  highlights: string[];
 }
 
 export interface SiteContent {
   name: string;
   tagline: string;
   email: string;
+  personalEmail?: string;
   github: string;
   linkedin: string;
+  googleScholar: string;
+  profileImage: string;
   bio: string;
   researchInterests: string[];
   currentRole: string;
   education: string;
-  currentWork: CurrentWork;
+  news: NewsItem[];
+  experience: Experience[];
   papers: Paper[];
   projects: Project[];
 }
@@ -52,9 +63,12 @@ export const site: SiteContent = {
   name: "Dhairya Kuchhal",
   tagline: "LLM Reasoning, Evaluation & AI for Science",
   email: "cs5240396@cse.iitd.ac.in",
+  personalEmail: "kuchhaldhairya@gmail.com",
   github: "https://github.com/Dhairyakuchhal",
   linkedin: "https://www.linkedin.com/in/dhairya-kuchhal",
-  bio: "B.Tech + M.Tech in Computer Science at IIT Delhi. I work on how large language models reason — when outputs are stable, when they aren't, and how to measure that rigorously. My research spans distributional evaluation of reasoning (ReasonBENCH), interpretable ML for molecular science (DISSOLVR), and building hard benchmarks for AI coding agents (Repo Resurrection).",
+  googleScholar: "https://scholar.google.com/citations?user=DdWfV9gAAAAJ&hl=en",
+  profileImage: "/profile.jpg",
+  bio: "I am a B.Tech + M.Tech student in Computer Science and Engineering at the Indian Institute of Technology Delhi. My research focuses on how large language models reason — when outputs are stable, when they fail, and how to measure that rigorously. I work on distributional evaluation of LLM reasoning (ReasonBENCH), interpretable ML for molecular science (DISSOLVR, SC3), and benchmarks for AI coding agents. I am currently a Machine Learning Research Intern at CLAN, Aarhus University with Prof. Akhil Arora, working on graph-based analysis of reasoning patterns. Previously, I spent nearly a year at CCMB & DSIRe Labs, IIT Delhi with Dr. Tarak Karmakar and Prof. Sayan Ranu, where I led core contributions to DISSOLVR and the SC3 solubility benchmark. I also serve as Research Co-ordinator at ARIES (IIT Delhi's AI/ML club). I will be at ICML 2026 in Seoul — always happy to chat about reasoning, evaluation, or interpretable ML.",
   researchInterests: [
     "LLM reasoning & evaluation",
     "AI coding agents & benchmarks",
@@ -64,19 +78,78 @@ export const site: SiteContent = {
   currentRole:
     "ML Research Intern at CLAN, Aarhus University (Prof. Akhil Arora) — studying reasoning stability and graph-based analysis of model behavior.",
   education:
-    "B.Tech + M.Tech (Integrated Dual Degree), Computer Science & Engineering, IIT Delhi · CGPA 8.407/10 · Dept. Rank 20",
-  currentWork: {
-    id: "repo-resurrection",
-    title: "Repo Resurrection",
-    tagline: "A new benchmark for AI coding agents — in progress",
-    description:
-      "Can an AI coding agent rebuild a real software project from its specification alone, without ever seeing the original code? I'm building a benchmark and evaluation harness to answer that rigorously and at scale. Full methodology and results are coming with the paper.",
-    highlights: [
-      "Measures genuine engineering ability, not memorisation of public code.",
-      "Behaviour-based scoring against held-out tests the agent never sees.",
-      "Reproducible, isolated evaluation across multiple agents and models.",
-    ],
-  },
+    "B.Tech + M.Tech (Integrated Dual Degree), Computer Science & Engineering, IIT Delhi · CGPA 8.41/10 · Dept. Rank 12",
+  news: [
+    {
+      date: "Jun 26",
+      text: 'DISSOLVR accepted at ICML 2026! Interpretable solubility prediction at the aleatoric limit with LLM-augmented chemical explanations.',
+      link: {
+        label: "ICML",
+        href: "https://icml.cc/virtual/2026/poster/63766",
+      },
+    },
+    {
+      date: "Jun 26",
+      text: "ReasonBENCH presented at the EIML Workshop @ ICML 2026 — benchmarking the instability of LLM reasoning across models and strategies.",
+      link: {
+        label: "arXiv",
+        href: "https://arxiv.org/abs/2512.07795",
+      },
+    },
+    {
+      date: "May 26",
+      text: "Starting ML Research Internship at CLAN, Aarhus University with Prof. Akhil Arora — MindGraph and reasoning stability.",
+    },
+    {
+      date: "May 26",
+      text: "Awarded Danish Data Science Academy Visitor Research Grant (15,000 DKK) for research at Aarhus University.",
+    },
+    {
+      date: "Feb 26",
+      text: 'SC3: The Multi-Solvent Solubility Challenge submitted — 101k+ measurements, 31 models benchmarked.',
+      link: {
+        label: "arXiv",
+        href: "https://arxiv.org/abs/2606.07656",
+      },
+    },
+    {
+      date: "Jul 25",
+      text: "Began ML Research Internship at CCMB & DSIRe Labs, IIT Delhi — led DISSOLVR pipeline design and SC3 benchmarking.",
+    },
+    {
+      date: "Apr 24",
+      text: "JEE Advanced 2024 — All India Rank 179 (CRL), 99.97 percentile in JEE Mains.",
+    },
+  ],
+  experience: [
+    {
+      id: "aarhus",
+      role: "ML Research Intern",
+      period: "May 2026 – Jul 2026",
+      organization: "CLAN, Aarhus University",
+      location: "Aarhus, Denmark",
+      description:
+        "Working with Prof. Akhil Arora on MindGraph — graph-based analysis of LLM reasoning patterns. Studying reasoning stability, comparing stable vs. unstable execution paths, and linking distributional findings from ReasonBENCH to structural hypotheses about model behaviour.",
+    },
+    {
+      id: "iitd",
+      role: "ML Research Intern",
+      period: "Jul 2025 – May 2026",
+      organization: "CCMB & DSIRe Labs, IIT Delhi",
+      location: "New Delhi, India",
+      description:
+        "Worked with Dr. Tarak Karmakar and Prof. Sayan Ranu. Led design and ablation of interpretable ML pipelines for DISSOLVR and SC3, including descriptor engineering, cross-attention solute–solvent modelling, and SHAP-based explanation generation. Owned end-to-end benchmarking against SOTA baselines and authored substantial portions of the ICML 2026 submission.",
+    },
+    {
+      id: "aries",
+      role: "Research Co-ordinator",
+      period: "2025 – Present",
+      organization: "ARIES (AI/ML Club), IIT Delhi",
+      location: "New Delhi, India",
+      description:
+        "Led research initiatives and conducted ML workshops at Tryst'26 for freshers and external registrants.",
+    },
+  ],
   papers: [
     {
       id: "dissolvr",
@@ -92,13 +165,22 @@ export const site: SiteContent = {
       venue: "ICML",
       status: "accepted",
       year: "2026",
-      contributions: [
-        "Physically-constrained GBDT with 176 descriptors and cross-attention solute–solvent coupling; SOTA at the aleatoric limit across ESOL, AqSolDB, and BigSolDB 2.0.",
-        "6-stage LLM-augmented explainer translating SHAP values into grounded chemical narratives; validated by 22 expert chemists.",
-        "O(T N KL) training via oblivious trees — up to 7.8× inference speedups and 81× parameter reduction vs. deep models.",
+      contributions: [],
+      abstract: "",
+      links: [
+        {
+          label: "ICML",
+          href: "https://icml.cc/virtual/2026/poster/63766",
+        },
+        {
+          label: "ChemRxiv",
+          href: "https://chemrxiv.org/doi/10.26434/chemrxiv.15000014",
+        },
+        {
+          label: "Code",
+          href: "https://github.com/VanshRamani/Dissolvr",
+        },
       ],
-      abstract:
-        "We present DISSOLVR, an interpretable gradient-boosted framework for solubility prediction that couples solute and solvent representations through cross-attention over RDKit descriptors. The model achieves state-of-the-art accuracy near the aleatoric floor on three major benchmarks while remaining orders of magnitude smaller than deep alternatives. A six-stage LLM-augmented pipeline converts SHAP attributions into chemically grounded explanations, improving expert trust in model predictions.",
     },
     {
       id: "sc3",
@@ -115,13 +197,18 @@ export const site: SiteContent = {
       venue: "NeurIPS",
       status: "under-review",
       year: "2026",
-      contributions: [
-        "Curated 101,535 reproducible measurements; defined aleatoric floor ε = 0.106 log S (6× tighter than prior estimates).",
-        "Evaluated 31 models — GBDTs with RDKit descriptors remain SOTA; power-law scaling shows residual error as bottleneck.",
-        "QM-pretraining yields 5–20× data-efficiency improvement over purely data-driven baselines.",
+      contributions: [],
+      abstract: "",
+      links: [
+        {
+          label: "arXiv",
+          href: "https://arxiv.org/abs/2606.07656",
+        },
+        {
+          label: "PDF",
+          href: "https://arxiv.org/pdf/2606.07656",
+        },
       ],
-      abstract:
-        "SC3 introduces a large-scale, multi-solvent solubility benchmark with standardized noise-normalised Z-RMSE metrics. Through systematic evaluation of 31 model families, we establish that tree-based methods with molecular descriptors remain competitive with deep learning at scale, while quantum-mechanics pretraining dramatically improves sample efficiency.",
     },
     {
       id: "reasonbench",
@@ -134,32 +221,35 @@ export const site: SiteContent = {
         "L Klein",
         "A Arora",
       ],
-      venue: "EMNLP",
-      status: "under-review",
+      venue: "EIML Workshop @ ICML",
+      status: "accepted",
       year: "2026",
-      contributions: [
-        "Suite recording 30 trials across 12 models and 10 reasoning strategies; two-component noise taxonomy (Global vs. Run).",
-        "Variance persists under greedy decoding (T = 0) — models set the performance ceiling, strategies shift execution variance.",
-        "Model scale and evaluator fidelity are the only reliable levers for variance reduction.",
+      contributions: [],
+      abstract: "",
+      links: [
+        {
+          label: "arXiv",
+          href: "https://arxiv.org/abs/2512.07795",
+        },
+        {
+          label: "Code",
+          href: "https://github.com/au-clan/ReasonBench",
+        },
+        {
+          label: "EIML @ ICML",
+          href: "https://icml.cc/virtual/2026/workshop/54075",
+        },
       ],
-      abstract:
-        "ReasonBENCH systematically measures the distributional stability of LLM reasoning across models, prompts, and decoding strategies. We find that reasoning instability is not merely a sampling artifact: even at temperature zero, models exhibit substantial run-to-run variance. Our taxonomy separates global noise (across prompts) from run noise (within a fixed prompt), enabling targeted analysis of where and why reasoning fails.",
     },
     {
       id: "mindgraph",
-      title:
-        "MindGraph: Graph-Based Analysis of LLM Reasoning Patterns",
+      title: "MindGraph: Graph-Based Analysis of LLM Reasoning Patterns",
       authors: ["D Kuchhal", "V Ramani", "H Arora", "A Arora"],
       venue: "Ongoing",
       status: "ongoing",
       year: "2026",
-      contributions: [
-        "Graph-based representation of reasoning trajectories across prompts and model families.",
-        "Comparing stable vs. unstable reasoning paths surfaced by ReasonBENCH.",
-        "Linking distributional evaluation findings to structural hypotheses about model behaviour.",
-      ],
-      abstract:
-        "MindGraph represents LLM reasoning as graphs where nodes capture intermediate reasoning states and edges capture transitions during multi-step problem solving. The goal is to connect distributional instability — measured at scale in ReasonBENCH — with recurring structural patterns in how models execute reasoning tasks.",
+      contributions: [],
+      abstract: "",
     },
   ],
   projects: [
@@ -168,12 +258,19 @@ export const site: SiteContent = {
       title: "Repo Resurrection — Agent Benchmark",
       category: "ML",
       description:
-        "A benchmark for evaluating whether AI coding agents can rebuild real software from its spec alone. Work in progress — details under wraps pre-publication.",
-      highlights: [
-        "Behaviour-based scoring in an isolated, reproducible harness.",
-        "Designed to separate real engineering ability from code memorisation.",
-      ],
+        "A benchmark for evaluating whether AI coding agents can rebuild real software from its spec alone. Work in progress.",
+      highlights: [],
       tech: ["Python", "Docker", "LLM Agents"],
+      year: "2026",
+    },
+    {
+      id: "othellogpt",
+      title: "OthelloGPT — Mechanistic Interpretability",
+      category: "ML",
+      description:
+        "Investigated the internals of OthelloGPT using causal interventions, direct logit attribution, activation patching, and SVD circuit analysis.",
+      highlights: [],
+      tech: ["Python", "PyTorch", "TransformerLens"],
       year: "2026",
     },
     {
@@ -181,12 +278,9 @@ export const site: SiteContent = {
       title: "Out-of-Order RISC-V Processor Simulator",
       category: "Systems",
       description:
-        "Cycle-accurate OoO processor with Tomasulo's algorithm, ROB-based commit, and branch prediction.",
-      highlights: [
-        "Full pipeline: fetch, decode, execute, commit with precise exception handling.",
-        "Reservation stations, RATs, ROBs, LSQs, and 2-bit saturating branch predictor.",
-      ],
-      tech: ["C++", "RISC-V", "Tomasulo", "Computer Architecture"],
+        "Cycle-accurate OoO processor with Tomasulo scheduling, ROB-based commit, and branch prediction.",
+      highlights: [],
+      tech: ["C++", "RISC-V"],
       year: "2026",
     },
     {
@@ -194,12 +288,9 @@ export const site: SiteContent = {
       title: "Jira-like Task Management System",
       category: "Web",
       description:
-        "Full-stack task platform with projects, tasks, comments, RBAC, and a full audit log of user actions.",
-      highlights: [
-        "RESTful APIs over a normalised Postgres schema with multi-statement transactions.",
-        "Auth, membership, and archival workflows with consistency guarantees.",
-      ],
-      tech: ["React", "Express", "PostgreSQL", "Prisma"],
+        "Full-stack task platform with RBAC, audit logging, and transactional REST APIs over Postgres.",
+      highlights: [],
+      tech: ["React", "Express", "Prisma"],
       year: "2026",
     },
     {
@@ -207,77 +298,29 @@ export const site: SiteContent = {
       title: "Functional Language & Abstract Machines",
       category: "Systems",
       description:
-        "Toy functional language with lexer, parser, type checker, and multiple execution strategies.",
-      highlights: [
-        "Krivine (call-by-name) and SECD (call-by-value) abstract machine interpreters.",
-        "Lambda calculus compilation to combinatory logic with stack-based evaluator.",
-      ],
-      tech: ["OCaml", "Lambda Calculus", "Type Systems"],
+        "Toy functional language with Krivine and SECD abstract machine interpreters.",
+      highlights: [],
+      tech: ["OCaml", "Lambda Calculus"],
       year: "2026",
-    },
-    {
-      id: "scrabble",
-      title: "Scrabble Game Engine",
-      category: "Games",
-      description:
-        "Agent with fast legal move generation and depth-limited search balancing immediate score against rack value.",
-      highlights: [
-        "95%+ speedup over brute-force via GADDAG trie indexing.",
-        "Rack-evaluation heuristics for long-term tile value.",
-      ],
-      tech: ["C++", "GADDAG", "Search"],
-      year: "2025",
     },
     {
       id: "uttt",
       title: "Ultimate Tic-Tac-Toe Engine",
       category: "Games",
       description:
-        "MCTS agent achieving adaptive play in a highly combinatorial state space without hand-coded heuristics.",
-      highlights: [
-        "25k simulations/sec via bitboards, branchless code, and root-parallel MCTS.",
-        "Tuned UCT coefficients for exploration–exploitation balance.",
-      ],
-      tech: ["C++", "MCTS", "Bitboards"],
-      year: "2025",
-    },
-    {
-      id: "tetris",
-      title: "Tetris Bot — Genetic Algorithm",
-      category: "Games",
-      description:
-        "Evolved heuristic Tetris agent clearing 200k+ lines through high-frequency bitboard simulation.",
-      highlights: [
-        "O(1) collision detection and move generation at scale.",
-        "GA-evolved feature weights for hole depth, bumpiness, and line clears.",
-      ],
-      tech: ["C++", "Genetic Algorithms", "Bitboards"],
+        "MCTS agent at 25k simulations/sec via bitboards and root-parallel search.",
+      highlights: [],
+      tech: ["C++", "MCTS"],
       year: "2025",
     },
     {
       id: "reason-trace",
-      title: "ReasonTrace",
-      category: "ML",
+      title: "Reasoning Trace Explorer",
+      category: "Web",
       description:
-        "Interactive visualizer that renders LLM chain-of-thought reasoning as navigable directed graphs with branching, backtracking, and dead-end detection.",
-      highlights: [
-        "Parses CoT outputs from multiple models into a unified graph IR with step-level semantic similarity edges.",
-        "Side-by-side model comparison mode revealing structural divergence points in reasoning chains.",
-      ],
-      tech: ["Python", "React", "D3.js", "PyTorch"],
-      year: "2026",
-    },
-    {
-      id: "contami-probe",
-      title: "ContamiProbe",
-      category: "ML",
-      description:
-        "Toolkit that detects benchmark contamination in LLMs by probing memorization signals — completion likelihood spikes, verbatim continuation rates, and ordering biases.",
-      highlights: [
-        "Four detection methods: canary insertion, perturbation sensitivity, n-gram completion, membership inference.",
-        "Per-question contamination risk scores with confidence intervals for any HuggingFace benchmark.",
-      ],
-      tech: ["Python", "PyTorch", "HuggingFace Transformers", "NumPy"],
+        "Interactive visualizer for multi-sample LLM reasoning traces as navigable graphs.",
+      highlights: [],
+      tech: ["React", "Python", "D3.js"],
       year: "2026",
     },
     {
@@ -285,21 +328,10 @@ export const site: SiteContent = {
       title: "SAE Playground",
       category: "ML",
       description:
-        "Lightweight web app for exploring and steering sparse autoencoder features in small language models, showing how activating or suppressing features changes generation in real time.",
-      highlights: [
-        "Real-time feature activation heatmap over generated tokens with top-k feature attribution per position.",
-        "Steering slider UI: blend feature directions and observe output distribution shifts live.",
-      ],
-      tech: ["Python", "React", "PyTorch", "WebSocket"],
+        "Web app for exploring and steering sparse autoencoder features in small language models.",
+      highlights: [],
+      tech: ["React", "PyTorch", "WebSocket"],
       year: "2026",
     },
   ],
 };
-
-export const navLinks = [
-  { label: "Current", href: "#current" },
-  { label: "Research", href: "#research" },
-  { label: "Projects", href: "#projects" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
