@@ -1,13 +1,11 @@
 # Dhairya Kuchhal — Portfolio
 
-Research-first portfolio site for ICML 2026. LLM reasoning, mechanistic interpretability, and interpretable ML.
+Academic portfolio site (Vansh-style layout). Home, `/papers`, and `/projects`.
 
 ## Stack
 
 - Next.js (App Router) + TypeScript
 - Tailwind CSS v4
-- Framer Motion
-- d3-force (MindGraph demo)
 
 ## Development
 
@@ -18,14 +16,32 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Deploy
+## Deploy (GitHub + Vercel)
 
-Push to GitHub and import the repo in [Vercel](https://vercel.com/new).
+**One-time setup** — log in to GitHub and Vercel:
 
 ```bash
-npm run build
+gh auth login          # browser device flow
+npx vercel login       # browser or token
 ```
+
+**Publish:**
+
+```bash
+chmod +x scripts/deploy.sh
+./scripts/deploy.sh
+```
+
+Or manually:
+
+```bash
+gh repo create Dhairyakuchhal/portfolio --public --source=. --remote=origin --push
+npx vercel --prod --yes
+```
+
+Then import `Dhairyakuchhal/portfolio` at [vercel.com/new](https://vercel.com/new) if you prefer the dashboard.
 
 ## Content
 
-Edit [`src/data/content.ts`](src/data/content.ts) to update papers, projects, and links.
+- [`src/data/content.ts`](src/data/content.ts) — bio, news, experience, projects
+- [`src/data/papers.ts`](src/data/papers.ts) — detailed paper write-ups
