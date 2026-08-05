@@ -323,15 +323,5 @@ export const site: SiteContent = {
       tech: ["React", "Python", "D3.js"],
       year: "2026",
     },
-    {
-      id: "sae-playground",
-      title: "SAE Playground",
-      category: "ML",
-      description:
-        "Web app for exploring and steering sparse autoencoder features in small language models.",
-      highlights: [],
-      tech: ["React", "PyTorch", "WebSocket"],
-      year: "2026",
-    },
   ],
 };
